@@ -15,7 +15,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import java.math.BigDecimal
 
-/** Le convertisseur, affiché en panneau par-dessus l'écran d'accueil. */
+/** The converter, shown as a sheet over the home screen. */
 class MainActivity : Activity() {
 
     private lateinit var store: Store
@@ -76,7 +76,7 @@ class MainActivity : Activity() {
 
     override fun onStart() {
         super.onStart()
-        // La liste a pu changer dans l'écran de modification.
+        // The list may have changed in the edit screen.
         if (active !in store.selected) activate(store.active)
         render()
         handler.post(clockTick)
@@ -90,7 +90,7 @@ class MainActivity : Activity() {
         super.onStop()
     }
 
-    // region Saisie
+    // region Input
 
     private fun bindKeypad() {
         val digits = mapOf(
@@ -131,7 +131,7 @@ class MainActivity : Activity() {
         if (code in store.selected) activate(code)
     }
 
-    /** Change la monnaie de saisie en gardant la valeur : 100 EUR devient son équivalent. */
+    /** Switches the input currency but keeps the value: 100 EUR becomes its equivalent. */
     private fun activate(code: String) {
         if (code == active) return
         val converted = calculator.value()?.let { rates?.convert(it, active, code) }
@@ -148,7 +148,7 @@ class MainActivity : Activity() {
 
     // endregion
 
-    // region Affichage
+    // region Display
 
     private fun render() {
         val amount = calculator.value()
@@ -223,7 +223,7 @@ class MainActivity : Activity() {
 
     // endregion
 
-    // region Panneau
+    // region Sheet
 
     private fun slideIn() {
         sheet.translationY = resources.displayMetrics.heightPixels.toFloat()
@@ -240,7 +240,7 @@ class MainActivity : Activity() {
             .withEndAction { finish() }.start()
     }
 
-    /** Glisser l'en-tête vers le bas ferme le panneau. */
+    /** Dragging the header down closes the sheet. */
     @SuppressLint("ClickableViewAccessibility")
     private fun bindDragToClose() {
         var startY = 0f

@@ -10,14 +10,14 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
-/** Mise en forme française des montants, des taux et des heures. */
+/** English formatting of amounts, rates and times. */
 object Formats {
 
     const val UNAVAILABLE = "—"
-    const val DECIMAL_SEPARATOR = ','
-    private const val GROUP_SEPARATOR = '\u00A0'
+    const val DECIMAL_SEPARATOR = '.'
+    private const val GROUP_SEPARATOR = ','
 
-    /** « 3 000 389 », « 115,78 », « 0,0000361 ». */
+    /** "3,000,389", "115.78", "0.0000361". */
     fun amount(value: BigDecimal?, decimals: Int): String {
         if (value == null) return UNAVAILABLE
         val rounded = value.setScale(decimals, RoundingMode.HALF_UP)
@@ -26,14 +26,14 @@ object Formats {
         return number(rounded, if (isWhole) 0 else decimals, decimals)
     }
 
-    /** Taux unitaire : 3 chiffres significatifs sous 1, davantage au-dessus. */
+    /** Unit rate: 3 significant digits below 1, more above. */
     fun rate(value: BigDecimal): String = when {
         value >= BigDecimal(1000) -> number(value, 0, 0)
         value >= BigDecimal.ONE -> significant(value, 5)
         else -> significant(value, 3)
     }
 
-    /** Affiche une expression de [Calculator] avec séparateurs et symboles usuels. */
+    /** Displays a [Calculator] expression with the usual separators and symbols. */
     fun expression(expression: String): String {
         if (expression.isEmpty()) return "0"
         val output = StringBuilder()
@@ -58,24 +58,24 @@ object Formats {
         return output.toString().trimEnd()
     }
 
-    /** « 14:40 », ou « 28/12 14:40 » si ce n'est pas aujourd'hui. */
+    /** "14:40", or "Dec 28, 14:40" if it is not today. */
     fun clock(timestamp: Long, now: Long = System.currentTimeMillis()): String {
         val then = Calendar.getInstance().apply { timeInMillis = timestamp }
         val today = Calendar.getInstance().apply { timeInMillis = now }
         val sameDay = then[Calendar.YEAR] == today[Calendar.YEAR] &&
             then[Calendar.DAY_OF_YEAR] == today[Calendar.DAY_OF_YEAR]
-        val pattern = if (sameDay) "HH:mm" else "dd/MM HH:mm"
-        return SimpleDateFormat(pattern, Locale.FRANCE).format(Date(timestamp))
+        val pattern = if (sameDay) "HH:mm" else "MMM d, HH:mm"
+        return SimpleDateFormat(pattern, Locale.US).format(Date(timestamp))
     }
 
-    /** « à l'instant », « il y a 16 min », « il y a 3 h », « il y a 2 j ». */
+    /** "just now", "16 min ago", "3 h ago", "2 d ago". */
     fun age(timestamp: Long, now: Long = System.currentTimeMillis()): String {
         val minutes = ((now - timestamp) / 60_000).coerceAtLeast(0)
         return when {
-            minutes < 1 -> "à l'instant"
-            minutes < 60 -> "il y a $minutes min"
-            minutes < 24 * 60 -> "il y a ${minutes / 60} h"
-            else -> "il y a ${minutes / (24 * 60)} j"
+            minutes < 1 -> "just now"
+            minutes < 60 -> "$minutes min ago"
+            minutes < 24 * 60 -> "${minutes / 60} h ago"
+            else -> "${minutes / (24 * 60)} d ago"
         }
     }
 
@@ -85,7 +85,7 @@ object Formats {
     }
 
     private fun number(value: BigDecimal, minDecimals: Int, maxDecimals: Int): String {
-        val symbols = DecimalFormatSymbols(Locale.FRANCE).apply {
+        val symbols = DecimalFormatSymbols(Locale.US).apply {
             groupingSeparator = GROUP_SEPARATOR
             decimalSeparator = DECIMAL_SEPARATOR
             minusSign = '−'

@@ -11,7 +11,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
 
-/** Le widget de l'écran d'accueil. */
+/** The home screen widget. */
 class ConverterWidget : AppWidgetProvider() {
 
     override fun onEnabled(context: Context) = RefreshJob.schedule(context)
@@ -100,7 +100,7 @@ class ConverterWidget : AppWidgetProvider() {
             return views
         }
 
-        /** Nombre de lignes lisibles dans la hauteur actuelle du widget (mode portrait). */
+        /** Number of readable rows in the widget's current height (portrait). */
         private fun capacity(manager: AppWidgetManager, id: Int): Int {
             val height = manager.getAppWidgetOptions(id)
                 .getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
@@ -108,7 +108,7 @@ class ConverterWidget : AppWidgetProvider() {
             return ((height - HEADER_DP) / MIN_ROW_DP).coerceAtLeast(1)
         }
 
-        /** Garde l'ordre choisi, en s'assurant que la monnaie de saisie reste visible. */
+        /** Keeps the chosen order while making sure the input currency stays visible. */
         internal fun visibleCodes(selected: List<String>, active: String, capacity: Int): List<String> {
             val visible = selected.take(capacity)
             return if (active in visible) visible else visible.dropLast(1) + active
@@ -120,7 +120,7 @@ class ConverterWidget : AppWidgetProvider() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        /** Ouvre le convertisseur avec [code] comme monnaie de saisie. */
+        /** Opens the converter with [code] as the input currency. */
         private fun openIntent(context: Context, code: String) = PendingIntent.getActivity(
             context, 0,
             Intent(context, MainActivity::class.java)

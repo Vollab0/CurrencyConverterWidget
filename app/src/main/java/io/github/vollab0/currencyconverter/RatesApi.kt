@@ -7,19 +7,19 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
 
-/** Récupère les taux sur l'API publique de Coinbase (gratuite, sans clé). */
+/** Fetches rates from Coinbase's public API (free, no key required). */
 object RatesApi {
 
     private const val ENDPOINT = "https://api.coinbase.com/v2/exchange-rates?currency=USD"
     private const val TIMEOUT_MS = 8_000
     private val executor = Executors.newSingleThreadExecutor()
 
-    /** Met à jour les taux en arrière-plan puis appelle [onDone] depuis ce même thread. */
+    /** Updates the rates in the background, then calls [onDone] on that same thread. */
     fun refresh(context: Context, onDone: (success: Boolean) -> Unit) {
         val store = Store(context)
         executor.execute {
             val rates = runCatching { fetch() }
-                .onFailure { Log.w("RatesApi", "Mise à jour des taux impossible", it) }
+                .onFailure { Log.w("RatesApi", "Could not update the rates", it) }
                 .getOrNull()
             if (rates != null) store.rates = rates
             store.lastRefreshSucceeded = rates != null
@@ -43,9 +43,9 @@ object RatesApi {
 
     internal fun parse(body: String, fetchedAt: Long): Rates {
         val data = JSONObject(body).getJSONObject("data")
-        check(data.getString("currency") == "USD") { "Base inattendue" }
+        check(data.getString("currency") == "USD") { "Unexpected base currency" }
         val rates = Rates.fromJson(data.getJSONObject("rates"), fetchedAt)
-        check("USD" in rates && "EUR" in rates) { "Réponse incomplète" }
+        check("USD" in rates && "EUR" in rates) { "Incomplete response" }
         return rates
     }
 }

@@ -4,7 +4,7 @@ import android.os.Build
 import android.view.View
 import android.view.WindowInsets
 
-/** Ajoute aux marges de la vue la place prise par les barres système et le clavier. */
+/** Adds the space taken by the system bars and the keyboard to the view padding. */
 fun View.padForSystemBars(top: Boolean) {
     val baseTop = paddingTop
     val baseBottom = paddingBottom

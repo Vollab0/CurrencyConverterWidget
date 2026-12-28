@@ -9,7 +9,7 @@
         <item name="android:windowBackground">@color/surface</item>
     </style>
 
-    <!-- Le convertisseur flotte au-dessus de l'écran d'accueil. -->
+    <!-- The converter floats above the home screen. -->
     <style name="Theme.Sheet" parent="Theme.Base">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
@@ -23,7 +23,7 @@
         <item name="android:taskCloseExitAnimation">@android:anim/fade_out</item>
     </style>
 
-    <!-- Google Sans sur les Pixel, police système ailleurs. -->
+    <!-- Google Sans on Pixel phones, the system font elsewhere. -->
     <style name="Text">
         <item name="android:fontFamily">google-sans</item>
         <item name="android:textColor">@color/text</item>
@@ -41,7 +41,7 @@
         <item name="android:ellipsize">end</item>
     </style>
 
-    <!-- Montant aligné à droite, qui rétrécit s'il est trop long. -->
+    <!-- Right-aligned amount that shrinks when it is too long. -->
     <style name="Text.Medium.Amount">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>

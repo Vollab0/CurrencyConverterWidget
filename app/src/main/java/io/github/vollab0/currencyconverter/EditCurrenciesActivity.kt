@@ -13,7 +13,7 @@ import android.widget.ListView
 import android.widget.TextView
 import java.text.Normalizer
 
-/** Choix et ordre des monnaies affichées. */
+/** Lets the user choose and order the displayed currencies. */
 class EditCurrenciesActivity : Activity() {
 
     private sealed interface Item {
@@ -140,7 +140,7 @@ class EditCurrenciesActivity : Activity() {
         view.findViewById<TextView>(R.id.row_detail).text = currency.displayName
     }
 
-    /** Minuscules et sans accents, pour que « coree » trouve « Corée ». */
+    /** Lowercase without accents, so that "cordoba" finds "Córdoba". */
     private fun String.normalized(): String =
         Normalizer.normalize(trim().lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "")
             .replace('đ', 'd')

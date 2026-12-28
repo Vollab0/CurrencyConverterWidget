@@ -5,12 +5,12 @@ import java.math.MathContext
 import java.math.RoundingMode
 
 /**
- * Saisie du pavé numérique : un nombre ou un petit calcul (`12.5*3+4`).
+ * Keypad input: a number or a small calculation (`12.5*3+4`).
  *
- * [expression] utilise toujours `.` comme séparateur et `+ - * /` comme opérateurs.
- * L'affichage localisé est géré par [Formats].
+ * [expression] always uses `.` as the decimal point and `+ - * /` as operators.
+ * [Formats] handles how it is displayed.
  *
- * Quand [replaceOnInput] est vrai, le prochain chiffre remplace le montant affiché.
+ * When [replaceOnInput] is true, the next digit replaces the displayed amount.
  */
 class Calculator(expression: String = "", var replaceOnInput: Boolean = true) {
 
@@ -22,7 +22,7 @@ class Calculator(expression: String = "", var replaceOnInput: Boolean = true) {
         for (digit in digits) {
             val number = currentNumber()
             if (number.count { it.isDigit() } >= MAX_DIGITS) return
-            // Pas de zéros inutiles en tête : « 05 » devient « 5 », « 000 » devient « 0 ».
+            // No useless leading zeros: "05" becomes "5" and "000" becomes "0".
             if (number == "0") expression = expression.dropLast(1)
             expression += digit
         }
@@ -54,7 +54,7 @@ class Calculator(expression: String = "", var replaceOnInput: Boolean = true) {
         replaceOnInput = false
     }
 
-    /** Remplace le calcul par son résultat. Un calcul impossible (÷ 0) est laissé tel quel. */
+    /** Replaces the calculation with its result. An impossible one (÷ 0) is left as is. */
     fun evaluate(decimals: Int) {
         val result = value() ?: return
         if (expression.isNotEmpty()) set(result, decimals)
@@ -65,7 +65,7 @@ class Calculator(expression: String = "", var replaceOnInput: Boolean = true) {
         replaceOnInput = true
     }
 
-    /** Valeur courante ; 0 si rien n'est saisi, `null` si le calcul est impossible. */
+    /** Current value; 0 if nothing is entered, `null` if the calculation is impossible. */
     fun value(): BigDecimal? = evaluateExpression(expression)
 
     private fun startOverIfNeeded() {
@@ -79,7 +79,7 @@ class Calculator(expression: String = "", var replaceOnInput: Boolean = true) {
         const val OPERATORS = "+-*/"
         private const val MAX_DIGITS = 15
 
-        /** Arrondit aux décimales usuelles, ou à 4 chiffres significatifs si le montant est infime. */
+        /** Rounds to the usual decimals, or to 4 significant digits if the amount is tiny. */
         fun toPlain(value: BigDecimal, decimals: Int): String {
             var rounded = value.setScale(decimals, RoundingMode.HALF_UP)
             if (rounded.signum() == 0 && value.signum() != 0) {
@@ -97,7 +97,7 @@ class Calculator(expression: String = "", var replaceOnInput: Boolean = true) {
             val text = expression.trimEnd('+', '-', '*', '/')
             if (text.isEmpty()) return BigDecimal.ZERO
 
-            // Somme de termes ; × et ÷ s'appliquent directement au terme en cours.
+            // A sum of terms; × and ÷ apply directly to the current term.
             var sum = BigDecimal.ZERO
             var term = BigDecimal.ZERO
             var operator = '+'

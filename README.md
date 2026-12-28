@@ -1,93 +1,85 @@
-# Devises
+# Currency Converter
 
-Un widget Android pour convertir des monnaies en deux secondes, sans pub ni compte.
+An Android widget that converts currencies in two seconds, with no ads and no account.
 
-<p>
-  <img src="docs/widget.png" alt="Le widget : 108,35 EUR convertis en USD et VND" width="360">
-</p>
-<p>
-  <img src="docs/converter.png" alt="Le convertisseur et son pavé numérique" width="240">
-  <img src="docs/edit.png" alt="Le choix des monnaies" width="240">
-</p>
+## Usage
 
-## Utilisation
+- **Tap a row on the widget** to open the converter, ready to type in that currency.
+- **Type an amount** to update every other currency. The keypad also does calculations: `12.5 × 3 + 4`.
+- **✓** closes the sheet and shows the amount on the widget. Dragging the sheet down closes it too.
+- **The pencil** lets you add, remove and reorder currencies (about 150 available).
+- **⟳** refreshes the rates.
 
-- **Toucher une ligne du widget** ouvre le convertisseur, prêt à saisir dans cette monnaie.
-- **Taper un montant** met à jour toutes les autres monnaies. Le pavé fait aussi les calculs : `12,5 × 3 + 4`.
-- **✓** ferme le panneau et reporte le montant sur le widget. Glisser le panneau vers le bas le ferme aussi.
-- **Le crayon** permet d'ajouter, retirer et réordonner les monnaies (environ 150 disponibles).
-- **⟳** actualise les taux.
-
-Le widget est redimensionnable et affiche autant de monnaies que sa hauteur le permet.
+The widget is resizable and shows as many currencies as its height allows.
 
 ## Installation
 
-1. Récupérer `Devises.apk` dans les [Releases](../../releases), ou dans les fichiers produits par la dernière exécution de l'onglet [Actions](../../actions).
-2. L'ouvrir sur le téléphone et autoriser l'installation depuis cette source.
-3. Appui long sur l'écran d'accueil → **Widgets** → **Devises**.
+1. Get `CurrencyConverter.apk` from the [Releases](../../releases), or from the files produced by the latest run in the [Actions](../../actions) tab.
+2. Open it on the phone and allow installation from this source.
+3. Long-press the home screen → **Widgets** → **Currency Converter**.
 
-Il faut Android 8.0 ou plus récent.
+Requires Android 8.0 or later.
 
-## Taux de change
+## Exchange rates
 
-Les taux viennent de l'API publique de Coinbase, gratuite et sans clé :
+Rates come from Coinbase's public API, which is free and needs no key:
 `https://api.coinbase.com/v2/exchange-rates?currency=USD`
 
-Un seul appel fournit toutes les monnaies ; les conversions passent ensuite par le dollar. Les taux sont actualisés :
+A single call returns every currency; conversions then go through the dollar. Rates are refreshed:
 
-- à l'ouverture du convertisseur, s'ils ont plus de 5 minutes ;
-- environ une fois par heure en arrière-plan (Android peut décaler cette tâche pour économiser la batterie) ;
-- à la demande avec ⟳.
+- when the converter opens, if they are more than 5 minutes old;
+- about once an hour in the background (Android may delay this to save battery);
+- on demand with ⟳.
 
-Sans connexion, les derniers taux connus restent utilisés. Le point est vert si les taux ont moins de 2 heures, orange sinon ou si la dernière actualisation a échoué.
+Without a connection, the last known rates are used. The dot is green if the rates are less than 2 hours old, and orange if they are older or the last refresh failed.
 
-Ce sont des taux de marché : une banque ou un bureau de change appliquera les siens.
+These are market rates: a bank or an exchange office will apply its own.
 
-## Développement
+## Development
 
-Le projet est en Kotlin et n'utilise **aucune bibliothèque externe** : uniquement les API Android. L'APK pèse moins de 1 Mo.
+The project is written in Kotlin and uses **no external libraries**, only the Android APIs. The APK is under 1 MB.
 
-| Fichier | Rôle |
+| File | Role |
 | --- | --- |
-| `ConverterWidget.kt` | Le widget de l'écran d'accueil |
-| `MainActivity.kt` | Le convertisseur et son pavé numérique |
-| `EditCurrenciesActivity.kt` | Le choix et l'ordre des monnaies |
-| `Calculator.kt` | La saisie et les calculs |
-| `Formats.kt` | L'affichage des montants, taux et heures |
-| `RatesApi.kt`, `Rates.kt` | L'appel à Coinbase et les conversions |
-| `RefreshJob.kt` | L'actualisation horaire |
-| `Store.kt` | Les données enregistrées sur le téléphone |
-| `Currencies.kt` | La liste des monnaies |
+| `ConverterWidget.kt` | The home screen widget |
+| `MainActivity.kt` | The converter and its keypad |
+| `EditCurrenciesActivity.kt` | Choosing and ordering currencies |
+| `Calculator.kt` | Input and calculations |
+| `Formats.kt` | Display of amounts, rates and times |
+| `RatesApi.kt`, `Rates.kt` | The Coinbase call and the conversions |
+| `RefreshJob.kt` | The hourly refresh |
+| `Store.kt` | Data saved on the phone |
+| `Currencies.kt` | The list of currencies |
 
-Avec un JDK 17 ou plus récent et le SDK Android 36 (Android Studio installe les deux) :
+With JDK 17 or later and the Android 36 SDK (Android Studio installs both):
 
 ```bash
 ./gradlew testDebugUnitTest   # tests
 ./gradlew assembleRelease     # app/build/outputs/apk/release/app-release.apk
 ```
 
-Pour ajouter une monnaie : déposer son drapeau dans `app/src/main/res/drawable-nodpi/` et ajouter une ligne dans `Currencies.kt`.
+To add a currency, put its flag in `app/src/main/res/drawable-nodpi/` and add a line to `Currencies.kt`.
 
-### Signature
+### Signing
 
-Android n'accepte une mise à jour que si elle est signée avec **la même clé** que la version installée. La clé n'est pas dans ce dépôt, qui est public : elle est à conserver en lieu sûr.
+Android only accepts an update signed with **the same key** as the installed version. The key is not in this repository, which is public: keep it somewhere safe.
 
-- **Sur un ordinateur** : placer `devises.jks` à la racine avec un fichier `keystore.properties` contenant `storeFile=devises.jks` et `password=…`. Git ignore ces deux fichiers.
-- **Sur GitHub** : dans *Settings → Secrets and variables → Actions*, créer `KEYSTORE_BASE64` (le contenu du `.jks` encodé en base64) et `KEYSTORE_PASSWORD`.
+- **On a computer**: put `devises.jks` at the project root with a `keystore.properties` file containing `storeFile=devises.jks` and `password=…`. Git ignores both files.
+- **On GitHub**: in *Settings → Secrets and variables → Actions*, create `KEYSTORE_BASE64` (the base64-encoded `.jks` file) and `KEYSTORE_PASSWORD`.
 
-Sans clé, l'APK est signé avec une clé de debug : il s'installe, mais ne peut pas mettre à jour une version signée avec la vraie clé.
+Without the key, the APK is signed with a debug key: it installs, but cannot update a version signed with the real key.
 
-### Publier une version
+### Publishing a version
 
-Augmenter `versionCode` et `versionName` dans `app/build.gradle.kts`, puis :
+Increase `versionCode` and `versionName` in `app/build.gradle.kts`, then:
 
 ```bash
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
-GitHub Actions lance les tests, compile l'APK signé et le joint à une nouvelle release.
+GitHub Actions runs the tests, builds the signed APK and attaches it to a new release.
 
-## Crédits
+## Credits
 
-Drapeaux : [circle-flags](https://github.com/HatScripts/circle-flags), licence MIT ([texte](docs/circle-flags-LICENSE.md)).
+Flags: [circle-flags](https://github.com/HatScripts/circle-flags), MIT license ([text](docs/circle-flags-LICENSE.md)).

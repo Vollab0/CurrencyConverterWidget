@@ -7,7 +7,7 @@ import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
 
-/** Met les taux à jour environ une fois par heure tant qu'un widget est posé. */
+/** Updates the rates about once an hour while a widget is on the home screen. */
 class RefreshJob : JobService() {
 
     override fun onStartJob(params: JobParameters): Boolean {

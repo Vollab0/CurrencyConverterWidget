@@ -3,12 +3,12 @@ package io.github.vollab0.currencyconverter
 import android.content.Context
 import org.json.JSONObject
 
-/** Tout ce que l'application retient : monnaies choisies, dernier montant, derniers taux. */
+/** Everything the app remembers: chosen currencies, last amount, last rates. */
 class Store(context: Context) {
 
     private val prefs = context.applicationContext.getSharedPreferences("converter", Context.MODE_PRIVATE)
 
-    /** Codes des monnaies affichées, dans l'ordre. Jamais vide. Voir [updateSelection]. */
+    /** Codes of the displayed currencies, in order. Never empty. See [updateSelection]. */
     var selected: List<String>
         get() = prefs.getString("selected", null)
             ?.split(',')
@@ -17,12 +17,12 @@ class Store(context: Context) {
             ?: Currencies.defaults
         private set(value) = prefs.edit().putString("selected", value.joinToString(",")).apply()
 
-    /** Monnaie dans laquelle le montant est saisi. */
+    /** Currency in which the amount is entered. */
     var active: String
         get() = prefs.getString("active", null).takeIf { it in selected } ?: selected.first()
         set(value) = prefs.edit().putString("active", value).apply()
 
-    /** Montant saisi, au format de [Calculator.expression]. */
+    /** Entered amount, in the [Calculator.expression] format. */
     var expression: String
         get() = prefs.getString("expression", null) ?: "100"
         set(value) = prefs.edit().putString("expression", value).apply()
@@ -39,8 +39,8 @@ class Store(context: Context) {
         }
 
     /**
-     * Change les monnaies affichées. Si la monnaie de saisie est retirée, le montant est
-     * converti dans la première monnaie restante.
+     * Changes the displayed currencies. If the input currency is removed, the amount is
+     * converted into the first remaining one.
      */
     fun updateSelection(codes: List<String>) {
         require(codes.isNotEmpty())
@@ -55,12 +55,12 @@ class Store(context: Context) {
         selected = codes
     }
 
-    /** Faux quand la dernière mise à jour a échoué. */
+    /** False when the last update failed. */
     var lastRefreshSucceeded: Boolean
         get() = prefs.getBoolean("refreshOk", true)
         set(value) = prefs.edit().putBoolean("refreshOk", value).apply()
 
-    /** Taux assez récents pour être signalés en vert. */
+    /** Whether the rates are recent enough for the green dot. */
     fun ratesAreFresh(now: Long = System.currentTimeMillis()): Boolean {
         val fetchedAt = rates?.fetchedAt ?: return false
         return lastRefreshSucceeded && now - fetchedAt < FRESH_FOR_MS

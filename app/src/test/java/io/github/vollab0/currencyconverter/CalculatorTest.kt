@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 
 class CalculatorTest {
 
-    /** Rejoue une suite de touches : chiffres, `.`, opérateurs, `=`, `C` et `<`. */
+    /** Replays a sequence of keys: digits, `.`, operators, `=`, `C` and `<`. */
     private fun type(keys: String, from: Calculator = Calculator()): Calculator {
         for (key in keys) when (key) {
             in '0'..'9' -> from.digits(key.toString())
@@ -22,23 +22,23 @@ class CalculatorTest {
     }
 
     private fun assertValue(expected: String, calculator: Calculator) =
-        assertEquals(0, BigDecimal(expected).compareTo(calculator.value()), "obtenu ${calculator.value()}")
+        assertEquals(0, BigDecimal(expected).compareTo(calculator.value()), "got ${calculator.value()}")
 
-    @Test fun `saisit un montant`() = assertEquals("108.35", type("108.35").expression)
+    @Test fun `enters an amount`() = assertEquals("108.35", type("108.35").expression)
 
-    @Test fun `ignore une seconde virgule`() = assertEquals("1.25", type("1.2.5").expression)
+    @Test fun `ignores a second decimal point`() = assertEquals("1.25", type("1.2.5").expression)
 
-    @Test fun `la virgule seule commence par zero`() = assertEquals("0.5", type(".5").expression)
+    @Test fun `a lone decimal point starts with zero`() = assertEquals("0.5", type(".5").expression)
 
-    @Test fun `supprime les zeros en tete`() {
+    @Test fun `drops leading zeros`() {
         assertEquals("5", type("05").expression)
         assertEquals("0", Calculator().apply { digits("000") }.expression)
     }
 
-    @Test fun `la touche 000 multiplie par mille`() =
+    @Test fun `the 000 key multiplies by a thousand`() =
         assertEquals("5000", type("5").apply { digits("000") }.expression)
 
-    @Test fun `respecte la priorite des operations`() {
+    @Test fun `respects operator precedence`() {
         assertValue("14", type("2+3*4"))
         assertValue("7", type("10-6/2"))
         assertValue("6", type("2*3"))
@@ -46,42 +46,42 @@ class CalculatorTest {
         assertValue("5", type("10-3-2"))
     }
 
-    @Test fun `ignore un operateur en attente`() = assertValue("12", type("12+"))
+    @Test fun `ignores a pending operator`() = assertValue("12", type("12+"))
 
-    @Test fun `le dernier operateur remplace le precedent`() = assertEquals("12*", type("12+*").expression)
+    @Test fun `the last operator replaces the previous one`() = assertEquals("12*", type("12+*").expression)
 
-    @Test fun `diviser par zero ne plante pas`() {
+    @Test fun `dividing by zero does not crash`() {
         assertNull(type("5/0").value())
         assertEquals("5/0", type("5/0=").expression)
     }
 
-    @Test fun `egal affiche le resultat puis le remplace a la saisie`() {
+    @Test fun `equals shows the result then typing replaces it`() {
         val calculator = type("10/4=")
         assertEquals("2.5", calculator.expression)
         assertTrue(calculator.replaceOnInput)
         assertEquals("7", type("7", calculator).expression)
     }
 
-    @Test fun `on peut continuer un calcul apres egal`() = assertValue("8", type("2+3=+3"))
+    @Test fun `a calculation can continue after equals`() = assertValue("8", type("2+3=+3"))
 
-    @Test fun `un resultat negatif reste utilisable`() {
+    @Test fun `a negative result stays usable`() {
         assertEquals("-5", type("5-10=").expression)
         assertValue("-3", type("5-10=+2"))
     }
 
-    @Test fun `effacer retire un caractere ou tout`() {
+    @Test fun `deleting removes one character or everything`() {
         assertEquals("12", type("123<").expression)
         assertEquals("", type("123C").expression)
         assertValue("0", type("123C"))
     }
 
-    @Test fun `un montant repris est remplace puis modifiable`() {
+    @Test fun `a restored amount can be replaced or edited`() {
         assertEquals("9", type("9", Calculator("108.35")).expression)
         assertEquals("108.3", type("<", Calculator("108.35")).expression)
         assertValue("216.7", type("*2", Calculator("108.35")))
     }
 
-    @Test fun `arrondit aux decimales de la monnaie`() {
+    @Test fun `rounds to the decimals of the currency`() {
         assertEquals("3000389", Calculator.toPlain(BigDecimal("3000388.96"), 0))
         assertEquals("115.78", Calculator.toPlain(BigDecimal("115.7799"), 2))
         assertEquals("100", Calculator.toPlain(BigDecimal("100.00"), 2))

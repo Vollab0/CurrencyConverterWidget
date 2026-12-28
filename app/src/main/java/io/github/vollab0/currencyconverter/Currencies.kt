@@ -3,22 +3,22 @@ package io.github.vollab0.currencyconverter
 import java.util.Locale
 import java.util.Currency as JavaCurrency
 
-/** Une monnaie proposée dans l'application. */
+/** A currency offered by the app. */
 data class Currency(val code: String, val flagRes: Int) {
 
-    /** Nom français fourni par Android, par exemple « Dollar des États-Unis ». */
+    /** English name provided by Android, such as "US Dollar". */
     val displayName: String by lazy {
-        val name = runCatching { JavaCurrency.getInstance(code).getDisplayName(Locale.FRANCE) }
+        val name = runCatching { JavaCurrency.getInstance(code).getDisplayName(Locale.US) }
             .getOrDefault(code)
-        name.replaceFirstChar { it.titlecase(Locale.FRANCE) }
+        name.replaceFirstChar { it.titlecase(Locale.US) }
     }
 
-    /** Nombre de décimales usuel : 2 pour l'euro, 0 pour le dong ou le yen. */
+    /** Usual number of decimals: 2 for the euro, 0 for the dong or the yen. */
     val decimals: Int
         get() = Currencies.decimalsOf(code)
 }
 
-/** Catalogue des monnaies : les plus courantes d'abord, puis par ordre alphabétique. */
+/** The currency catalogue: the most common ones first, then alphabetical. */
 object Currencies {
 
     val defaults = listOf("EUR", "USD", "VND")
@@ -179,7 +179,7 @@ object Currencies {
     fun find(code: String): Currency? = byCode[code]
 
     fun decimalsOf(code: String): Int = when (code) {
-        // La norme ISO prévoit 2 décimales pour le dong sur certains systèmes, l'usage est 0.
+        // Some systems report 2 decimals for the dong, but none are used in practice.
         "VND" -> 0
         else -> runCatching { JavaCurrency.getInstance(code).defaultFractionDigits }
             .getOrDefault(2)

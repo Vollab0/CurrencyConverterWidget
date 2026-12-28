@@ -1,34 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Devises</string>
-    <string name="widget_description">Convertit un montant dans vos monnaies favorites.</string>
-    <string name="no_rates">Aucun taux</string>
+    <string name="app_name">Currency Converter</string>
+    <string name="widget_title">Currencies</string>
+    <string name="widget_description">Converts an amount into your favorite currencies.</string>
+    <string name="no_rates">No rates</string>
 
-    <string name="converter_title">Convertir</string>
-    <string name="live">Temps réel · %s</string>
-    <string name="offline">Hors ligne · %s</string>
-    <string name="offline_no_rates">Hors ligne · toucher pour réessayer</string>
-    <string name="refreshing">Mise à jour…</string>
-    <string name="refresh">Actualiser les taux</string>
-    <string name="edit_currencies">Modifier les monnaies</string>
-    <string name="close">Fermer</string>
+    <string name="converter_title">Convert</string>
+    <string name="live">Live · %s</string>
+    <string name="offline">Offline · %s</string>
+    <string name="offline_no_rates">Offline · tap to retry</string>
+    <string name="refreshing">Updating…</string>
+    <string name="refresh">Refresh rates</string>
+    <string name="edit_currencies">Edit currencies</string>
+    <string name="close">Close</string>
 
-    <string name="edit_title">Mes monnaies</string>
-    <string name="back">Retour</string>
-    <string name="search">Rechercher une monnaie</string>
-    <string name="shown_currencies">Affichées</string>
-    <string name="add_currency">Ajouter</string>
-    <string name="no_match">Aucune monnaie trouvée</string>
-    <string name="move_up">Monter %s</string>
-    <string name="remove">Retirer %s</string>
-    <string name="add">Ajouter %s</string>
+    <string name="edit_title">My currencies</string>
+    <string name="back">Back</string>
+    <string name="search">Search for a currency</string>
+    <string name="shown_currencies">Displayed</string>
+    <string name="add_currency">Add</string>
+    <string name="no_match">No currency found</string>
+    <string name="move_up">Move %s up</string>
+    <string name="remove">Remove %s</string>
+    <string name="add">Add %s</string>
 
-    <string name="key_clear">Effacer tout</string>
-    <string name="key_backspace">Effacer un chiffre</string>
-    <string name="key_done">Valider et fermer</string>
-    <string name="key_divide">Diviser</string>
-    <string name="key_multiply">Multiplier</string>
-    <string name="key_subtract">Soustraire</string>
-    <string name="key_add">Additionner</string>
-    <string name="key_equals">Égal</string>
+    <string name="key_clear">Clear all</string>
+    <string name="key_backspace">Delete a digit</string>
+    <string name="key_done">Confirm and close</string>
+    <string name="key_divide">Divide</string>
+    <string name="key_multiply">Multiply</string>
+    <string name="key_subtract">Subtract</string>
+    <string name="key_add">Add</string>
+    <string name="key_equals">Equals</string>
 </resources>

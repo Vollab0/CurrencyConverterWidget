@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
-// Clé de signature : keystore.properties en local, variables d'environnement sur GitHub Actions.
+// Signing key: keystore.properties locally, environment variables on GitHub Actions.
 val keystoreProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
     if (file.exists()) file.inputStream().use(::load)
@@ -22,8 +22,8 @@ android {
         applicationId = "io.github.vollab0.currencyconverter"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     signingConfigs {
@@ -42,7 +42,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            // Sans clé personnelle, l'APK reste installable grâce à la clé de debug.
+            // Without the release key, the debug key keeps the APK installable.
             signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
         }
     }
@@ -60,7 +60,7 @@ kotlin {
 }
 
 dependencies {
-    // Aucune dépendance dans l'application : uniquement les API Android et Kotlin.
+    // The app itself has no dependencies: only the Android and Kotlin APIs.
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test)
 }
