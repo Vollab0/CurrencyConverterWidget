@@ -53,6 +53,14 @@
         <item name="android:autoSizeStepGranularity">1sp</item>
     </style>
 
+    <style name="Text.Medium.Widget">
+        <item name="android:textColor">@color/widget_text</item>
+    </style>
+
+    <style name="Text.Medium.Amount.Widget">
+        <item name="android:textColor">@color/widget_text</item>
+    </style>
+
     <style name="IconButton">
         <item name="android:layout_width">48dp</item>
         <item name="android:layout_height">48dp</item>

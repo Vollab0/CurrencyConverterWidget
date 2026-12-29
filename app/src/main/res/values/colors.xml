@@ -15,4 +15,13 @@
     <color name="handle">#55585D</color>
     <color name="ripple">#33FFFFFF</color>
     <color name="scrim">#99000000</color>
+
+    <!-- Widget: smoked glass that lets the wallpaper show through. -->
+    <color name="widget_surface">#BF1B1B1B</color>
+    <color name="widget_border">#47FFFFFF</color>
+    <color name="widget_active">#18FFFFFF</color>
+    <color name="widget_active_border">#52FFFFFF</color>
+    <color name="widget_divider">#1AFFFFFF</color>
+    <color name="widget_text">#FFFFFF</color>
+    <color name="widget_text_secondary">#99FFFFFF</color>
 </resources>

@@ -43,7 +43,7 @@ class ConverterWidget : AppWidgetProvider() {
 
     companion object {
         private const val ACTION_REFRESH = "io.github.vollab0.currencyconverter.REFRESH"
-        private const val HEADER_DP = 52
+        private const val HEADER_DP = 46
         private const val MIN_ROW_DP = 32
 
         fun updateAll(context: Context, refreshing: Boolean = false) {
