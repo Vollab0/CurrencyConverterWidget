@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="surface">#1C1D1F</color>
+    <color name="surface_active">#25272A</color>
+    <color name="divider">#303236</color>
+    <color name="text">#F1F2F3</color>
+    <color name="text_secondary">#A4A8AD</color>
+    <color name="accent">#3DB384</color>
+    <color name="on_accent">#0E1512</color>
+    <color name="warning">#E0A030</color>
+    <color name="selection">#333DB384</color>
+    <color name="key">#2A2C2F</color>
+    <color name="key_operator">#383B3F</color>
+    <color name="key_clear">#7C2A2A</color>
+    <color name="handle">#55585D</color>
+    <color name="ripple">#33FFFFFF</color>
+    <color name="scrim">#99000000</color>
+
+    <!-- Widget: smoked glass that lets the wallpaper show through. -->
+    <color name="widget_surface">#D91B1B1B</color>
+    <color name="widget_border">#47FFFFFF</color>
+    <color name="widget_active">#18FFFFFF</color>
+    <color name="widget_active_border">#52FFFFFF</color>
+    <color name="widget_divider">#1AFFFFFF</color>
+    <color name="widget_text">#FFFFFF</color>
+    <color name="widget_text_secondary">#99FFFFFF</color>
+</resources>

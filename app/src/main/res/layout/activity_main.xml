@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/scrim"
+        android:contentDescription="@string/close" />
+
+    <LinearLayout
+        android:id="@+id/sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_sheet"
+        android:clickable="true"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:id="@+id/header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/handle" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:paddingStart="8dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.Medium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/converter_title"
+                        android:textSize="24sp" />
+
+                    <LinearLayout
+                        android:id="@+id/status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:background="@drawable/ripple_row"
+                        android:contentDescription="@string/refresh"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:id="@+id/status_dot"
+                            android:layout_width="8dp"
+                            android:layout_height="8dp"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:id="@+id/status_text"
+                            style="@style/Text.Secondary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textSize="13sp" />
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_refresh" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/edit"
+                    style="@style/IconButton"
+                    android:background="@drawable/bg_pill"
+                    android:contentDescription="@string/edit_currencies"
+                    android:src="@drawable/ic_edit" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="6dp" />
+        </ScrollView>
+
+        <LinearLayout style="@style/KeyRow">
+
+            <TextView
+                android:id="@+id/key_clear"
+                style="@style/Key"
+                android:text="C"
+                android:background="@drawable/bg_key_clear"
+                android:contentDescription="@string/key_clear" />
+
+            <TextView
+                android:id="@+id/key_divide"
+                style="@style/Key.Operator"
+                android:text="÷"
+                android:contentDescription="@string/key_divide" />
+
+            <TextView
+                android:id="@+id/key_multiply"
+                style="@style/Key.Operator"
+                android:text="×"
+                android:contentDescription="@string/key_multiply" />
+
+            <TextView
+                android:id="@+id/key_subtract"
+                style="@style/Key.Operator"
+                android:text="−"
+                android:contentDescription="@string/key_subtract" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/KeyRow">
+
+            <TextView
+                android:id="@+id/key_7"
+                style="@style/Key"
+                android:text="7" />
+
+            <TextView
+                android:id="@+id/key_8"
+                style="@style/Key"
+                android:text="8" />
+
+            <TextView
+                android:id="@+id/key_9"
+                style="@style/Key"
+                android:text="9" />
+
+            <TextView
+                android:id="@+id/key_add"
+                style="@style/Key.Operator"
+                android:text="+"
+                android:contentDescription="@string/key_add" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/KeyRow">
+
+            <TextView
+                android:id="@+id/key_4"
+                style="@style/Key"
+                android:text="4" />
+
+            <TextView
+                android:id="@+id/key_5"
+                style="@style/Key"
+                android:text="5" />
+
+            <TextView
+                android:id="@+id/key_6"
+                style="@style/Key"
+                android:text="6" />
+
+            <TextView
+                android:id="@+id/key_equals"
+                style="@style/Key.Operator"
+                android:text="="
+                android:contentDescription="@string/key_equals" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/KeyRow">
+
+            <TextView
+                android:id="@+id/key_1"
+                style="@style/Key"
+                android:text="1" />
+
+            <TextView
+                android:id="@+id/key_2"
+                style="@style/Key"
+                android:text="2" />
+
+            <TextView
+                android:id="@+id/key_3"
+                style="@style/Key"
+                android:text="3" />
+
+            <ImageView
+                android:id="@+id/key_backspace"
+                style="@style/Key"
+                android:background="@drawable/bg_key_operator"
+                android:contentDescription="@string/key_backspace"
+                android:scaleType="center"
+                android:src="@drawable/ic_backspace" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/KeyRow">
+
+            <TextView
+                android:id="@+id/key_000"
+                style="@style/Key"
+                android:text="000"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/key_0"
+                style="@style/Key"
+                android:text="0" />
+
+            <TextView
+                android:id="@+id/key_decimal"
+                style="@style/Key"
+                android:text="." />
+
+            <ImageView
+                android:id="@+id/key_done"
+                style="@style/Key"
+                android:background="@drawable/bg_key_done"
+                android:contentDescription="@string/key_done"
+                android:scaleType="center"
+                android:src="@drawable/ic_check" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

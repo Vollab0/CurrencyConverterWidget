@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Currency Converter</string>
+    <string name="widget_title">Currencies</string>
+    <string name="widget_description">Converts an amount into your favorite currencies.</string>
+    <string name="no_rates">No rates</string>
+
+    <string name="converter_title">Convert</string>
+    <string name="live">Live · %s</string>
+    <string name="offline">Offline · %s</string>
+    <string name="offline_no_rates">Offline · tap to retry</string>
+    <string name="refreshing">Updating…</string>
+    <string name="refresh">Refresh rates</string>
+    <string name="edit_currencies">Edit currencies</string>
+    <string name="close">Close</string>
+
+    <string name="edit_title">My currencies</string>
+    <string name="back">Back</string>
+    <string name="search">Search for a currency</string>
+    <string name="shown_currencies">Displayed</string>
+    <string name="add_currency">Add</string>
+    <string name="no_match">No currency found</string>
+    <string name="move_up">Move %s up</string>
+    <string name="remove">Remove %s</string>
+    <string name="add">Add %s</string>
+
+    <string name="key_clear">Clear all</string>
+    <string name="key_backspace">Delete a digit</string>
+    <string name="key_done">Confirm and close</string>
+    <string name="key_divide">Divide</string>
+    <string name="key_multiply">Multiply</string>
+    <string name="key_subtract">Subtract</string>
+    <string name="key_add">Add</string>
+    <string name="key_equals">Equals</string>
+</resources>
