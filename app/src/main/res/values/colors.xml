@@ -17,7 +17,7 @@
     <color name="scrim">#99000000</color>
 
     <!-- Widget: smoked glass that lets the wallpaper show through. -->
-    <color name="widget_surface">#A61B1B1B</color>
+    <color name="widget_surface">#D91B1B1B</color>
     <color name="widget_border">#47FFFFFF</color>
     <color name="widget_active">#18FFFFFF</color>
     <color name="widget_active_border">#52FFFFFF</color>
