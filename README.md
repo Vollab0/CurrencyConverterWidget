@@ -71,14 +71,7 @@ Without the key, the APK is signed with a debug key: it installs, but cannot upd
 
 ### Publishing a version
 
-Increase `versionCode` and `versionName` in `app/build.gradle.kts`, then:
-
-```bash
-git tag v1.2.2
-git push origin v1.2.2
-```
-
-GitHub Actions runs the tests, builds the signed APK and attaches it to a new release.
+Increase `versionCode` and `versionName` in `app/build.gradle.kts` and push to `main`. GitHub Actions runs the tests, builds the signed APK and publishes it as a new release. Nothing is published if that version already exists or if the signing secrets are missing.
 
 ## Credits
 
